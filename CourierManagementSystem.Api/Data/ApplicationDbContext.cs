@@ -23,7 +23,7 @@ namespace CourierManagementSystem.Api.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Configure User entity
+            
             modelBuilder.Entity<User>(entity =>
             {
                 
@@ -36,7 +36,7 @@ namespace CourierManagementSystem.Api.Data
                     .HasConversion<string>();
             });
 
-            // Configure Vehicle entity
+            
             modelBuilder.Entity<Vehicle>(entity =>
             {
                 entity.ToTable("vehicles");
@@ -51,7 +51,7 @@ namespace CourierManagementSystem.Api.Data
                     .HasPrecision(DbConstatnts.maxvolume_precision, DbConstatnts.maxvolume_scale);
             });
 
-            // Configure Product entity
+            
             modelBuilder.Entity<Product>(entity =>
             {
                 entity.ToTable("products");
@@ -69,7 +69,7 @@ namespace CourierManagementSystem.Api.Data
                     .HasPrecision(DbConstatnts.height_precision, DbConstatnts.height_scale);
             });
 
-            // Configure Delivery entity
+            
             modelBuilder.Entity<Delivery>(entity =>
             {
                 entity.ToTable("deliveries");
@@ -77,37 +77,37 @@ namespace CourierManagementSystem.Api.Data
                 entity.Property(d => d.Status)
                     .HasConversion<string>();
 
-                // Configure relationship with Courier (User)
+                
                 entity.HasOne(d => d.Courier)
                     .WithMany()
                     .HasForeignKey(d => d.CourierId)
                     .OnDelete(DeleteBehavior.SetNull);
 
-                // Configure relationship with Vehicle
+                
                 entity.HasOne(d => d.Vehicle)
                     .WithMany()
                     .HasForeignKey(d => d.VehicleId)
                     .OnDelete(DeleteBehavior.SetNull);
 
-                // Configure relationship with CreatedBy (User)
+                
                 entity.HasOne(d => d.CreatedBy)
                     .WithMany()
                     .HasForeignKey(d => d.CreatedById)
                     .OnDelete(DeleteBehavior.Restrict);
 
-                // Configure relationship with DeliveryPoints
+                
                 entity.HasMany(d => d.DeliveryPoints)
                     .WithOne(dp => dp.Delivery)
                     .HasForeignKey(dp => dp.DeliveryId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Configure DeliveryPoint entity
+            
             modelBuilder.Entity<DeliveryPoint>(entity =>
             {
                 entity.ToTable("delivery_points");
 
-                // Unique constraint on DeliveryId and Sequence
+                
                 entity.HasIndex(dp => new { dp.DeliveryId, dp.Sequence })
                     .IsUnique();
 
@@ -117,19 +117,19 @@ namespace CourierManagementSystem.Api.Data
                 entity.Property(dp => dp.Longitude)
                     .HasPrecision(DbConstatnts.longitude_precision, DbConstatnts.longitude_scale);
 
-                // Configure relationship with DeliveryPointProducts
+                
                 entity.HasMany(dp => dp.DeliveryPointProducts)
                     .WithOne(dpp => dpp.DeliveryPoint)
                     .HasForeignKey(dpp => dpp.DeliveryPointId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Configure DeliveryPointProduct entity
+            
             modelBuilder.Entity<DeliveryPointProduct>(entity =>
             {
                 entity.ToTable("delivery_point_products");
 
-                // Configure relationship with Product
+                
                 entity.HasOne(dpp => dpp.Product)
                     .WithMany()
                     .HasForeignKey(dpp => dpp.ProductId)
