@@ -45,10 +45,10 @@ namespace CourierManagementSystem.Api.Data
                     .IsUnique();
 
                 entity.Property(v => v.MaxWeight)
-                    .HasPrecision(8, 2);
+                    .HasPrecision(DbConstatnts.weight_precision, DbConstatnts.weight_scale);
 
                 entity.Property(v => v.MaxVolume)
-                    .HasPrecision(8, 3);
+                    .HasPrecision(DbConstatnts.maxvolume_precision, DbConstatnts.maxvolume_scale);
             });
 
             // Configure Product entity
@@ -57,16 +57,16 @@ namespace CourierManagementSystem.Api.Data
                 entity.ToTable("products");
 
                 entity.Property(p => p.Weight)
-                    .HasPrecision(8, 3);
+                    .HasPrecision(DbConstatnts.maxvolume_precision, DbConstatnts.maxvolume_scale);
 
                 entity.Property(p => p.Length)
-                    .HasPrecision(6, 2);
+                    .HasPrecision(DbConstatnts.height_precision, DbConstatnts.height_scale);
 
                 entity.Property(p => p.Width)
-                    .HasPrecision(6, 2);
+                    .HasPrecision(DbConstatnts.height_precision, DbConstatnts.height_scale);
 
                 entity.Property(p => p.Height)
-                    .HasPrecision(6, 2);
+                    .HasPrecision(DbConstatnts.height_precision, DbConstatnts.height_scale);
             });
 
             // Configure Delivery entity
@@ -112,10 +112,10 @@ namespace CourierManagementSystem.Api.Data
                     .IsUnique();
 
                 entity.Property(dp => dp.Latitude)
-                    .HasPrecision(10, 8);
+                    .HasPrecision(DbConstatnts.latitude_precision, DbConstatnts.Latitude_scale);
 
                 entity.Property(dp => dp.Longitude)
-                    .HasPrecision(11, 8);
+                    .HasPrecision(DbConstatnts.longitude_precision, DbConstatnts.longitude_scale);
 
                 // Configure relationship with DeliveryPointProducts
                 entity.HasMany(dp => dp.DeliveryPointProducts)

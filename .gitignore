@@ -15,3 +15,6 @@
 # Logs and caches
 *.log
 **/.cache/
+manual-diagram.puml
+CourierManagementSystem.Tests/CourierManagementSystem.Tests.sln
+CourierManagementSystem.Api/CourierManagementSystem.Api.sln
